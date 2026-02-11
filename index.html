@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UV-VIS/MID-IR 통합 스펙트럼 플로터</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="container">
+      <h1>UV-VIS + Mid-IR 스펙트럼 자동 그래프 툴</h1>
+      <p class="subtitle">
+        Data Print Table(UV-VIS, nm)와 Mid-IR CSV(μm)를 불러오면 반사율/투과율/흡수율(복사율)을 자동 계산하여 통합 그래프를 그립니다.
+      </p>
+
+      <section class="panel">
+        <h2>1) 데이터 입력</h2>
+        <div class="grid">
+          <label class="field">
+            <span>UV-VIS Data Print Table 파일 (nm)</span>
+            <input id="uvFile" type="file" accept=".csv,.txt,.tsv" />
+            <small>권장 열 순서: wavelength(nm), reflectance, transmittance</small>
+          </label>
+
+          <label class="field">
+            <span>Mid-IR CSV 파일 (μm)</span>
+            <input id="irFile" type="file" accept=".csv,.txt,.tsv" />
+            <small>권장 열 순서: wavelength(μm), reflectance, transmittance</small>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>2) 계산 옵션</h2>
+        <div class="grid options">
+          <label class="field checkbox">
+            <input id="showR" type="checkbox" checked />
+            <span>반사율(Reflectance) 표시</span>
+          </label>
+          <label class="field checkbox">
+            <input id="showT" type="checkbox" checked />
+            <span>투과율(Transmittance) 표시</span>
+          </label>
+          <label class="field checkbox">
+            <input id="showA" type="checkbox" checked />
+            <span>흡수율/복사율(Absorptivity/Emissivity) 표시</span>
+          </label>
+
+          <label class="field inline">
+            <span>Reference 시료 UV-VIS 절대 반사율 배율 (0~1)</span>
+            <input id="refMultiplier" type="number" min="0" max="1" step="0.001" value="1" />
+            <small>측정시료 절대 반사율 = (ref 절대반사율) × (측정 반사율)</small>
+          </label>
+
+          <label class="field checkbox">
+            <input id="normalize" type="checkbox" checked />
+            <span>0~1 범위로 Normalize</span>
+          </label>
+        </div>
+        <div class="actions">
+          <button id="plotBtn">그래프 그리기</button>
+          <button id="clearBtn" class="secondary">초기화</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>3) 통합 그래프</h2>
+        <div id="plot"></div>
+        <div id="status" class="status">파일을 선택한 뒤 "그래프 그리기"를 누르세요.</div>
+      </section>
+    </main>
+  </body>
+</html>
